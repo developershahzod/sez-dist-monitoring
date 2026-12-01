@@ -1,0 +1,1 @@
+import{j as n,L as r}from"./vendor-DNR3x1bJ.js";import{aX as m}from"./index-DiJj1-UY.js";function j({kind:s,id:e,fromIndustryList:t,...i}){const{to:o,state:a}=m()(s,e);return n.jsx(r,{to:o,state:t?{...a,fromIndustryList:t}:a,...i})}export{j as D};
