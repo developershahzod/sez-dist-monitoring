@@ -1,0 +1,1 @@
+function p([e,n],t){let o=!1;for(let s=0,i=t.length-1;s<t.length;i=s++){const[c,l]=t[s],[u,f]=t[i];l>n!=f>n&&e<(u-c)*(n-l)/(f-l)+c&&(o=!o)}return o}function a(e,n){return n?(n.type==="Polygon"?[n.coordinates]:n.type==="MultiPolygon"?n.coordinates:[]).some(o=>p(e,o[0])&&!o.slice(1).some(s=>p(e,s))):!1}export{a as p};
