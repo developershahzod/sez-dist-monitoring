@@ -2,7 +2,7 @@
    data (the platform's API client, signed in with the portal user's token, frontend/src/lib/biData.ts) and its theme;
    then the report's own scripts run as delivered and draw it. Opened on its own, the view has no data and says so. */
 (function () {
-  var SCRIPTS = ['d3.v7.min.js', 'bi-core.js', 'bi-main.js', 'bi-land.js', 'bi-auction.js', 'bi-state.js'];
+  var SCRIPTS = ['d3.v7.min.js', 'bi-core.js', 'bi-main.js', 'bi-land.js', 'bi-auction.js', 'bi-invest.js', 'bi-state.js'];
   var version = location.search;
   var host = null;
   try { host = window.parent !== window ? window.parent.sezBi : null; } catch (e) { host = null; }
@@ -46,6 +46,7 @@
     });
     Promise.resolve(host.data()).then(function (data) {
       window.__SZ_DATA__ = data;
+      window.__SZ_HOST__ = host;
       return SCRIPTS.reduce(function (chain, src) { return chain.then(function () { return load(src); }); }, Promise.resolve());
     }).then(function () {
       window.dash.setParams({});

@@ -1685,3 +1685,25 @@ html[data-theme="dark"] .neg .sh-diverge b,html[data-theme="dark"] .sh-table tfo
 .sz-reg-line[aria-pressed=true] .sz-reg-track,html[data-theme="dark"] .sz-reg-line[aria-pressed=true] .sz-reg-track{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 #sz-reg-table tr.sel td,html[data-theme="dark"] #sz-reg-table tr.sel td:not(.sz-reg-sorted){color:var(--ink)}
 #sz-reg-table tr.sel td:first-child{box-shadow:inset 3px 0 var(--ink3)}
+/* «План и расход» (bi-invest.js): the plan, the spending and what it is made of; exports apart. */
+#invest-pf{--ip-taxes:#2a78d6;--ip-salaries:#eb6834;--ip-purchases:#00b894;--ip-utilities:#8a63d2;--ip-import:#f2a600}
+html[data-theme="dark"] #invest-pf{--ip-taxes:#3987e5;--ip-salaries:#d95926;--ip-purchases:#00a888;--ip-utilities:#9b7be0;--ip-import:#d28e05}
+.ip-card{display:flex;flex-direction:column;gap:14px}
+.ip-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.ip-scope{font-size:14px;color:var(--ink2)}
+.ip-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ip-figures [hidden],.ip-card [hidden]{display:none}
+.ip-l{font-size:15px;font-weight:500;color:var(--ink2)}
+.ip-v{margin-top:2px;font-size:clamp(24px,2.2vw,32px);font-weight:650;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ip-s{margin-top:2px;font-size:14px;color:var(--ink3)}
+.ip-bar{display:flex;gap:2px;height:12px;overflow:hidden;border-radius:999px;background:var(--soft)}
+.ip-bar i{display:block;flex-basis:0;height:100%}
+.ip-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.ip-parts li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.ip-dot{flex:none;width:6px;height:30px;border-radius:3px}
+.ip-text{display:flex;flex-direction:column;min-width:0}
+.ip-n{font-size:14px;color:var(--ink2)}
+.ip-x{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.ip-p{margin-left:auto;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:700px){.ip-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
