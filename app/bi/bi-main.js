@@ -525,7 +525,7 @@ dash.calc('zone_metrics', {
       const note=info.querySelector('.sz-formula-example'), source=info.querySelector('.tx-source');
       equations.replaceChildren();
       if (!local) {
-        note.textContent='Республика · 2026 год · млрд сум. Вода показывает, какая часть начислений уплачена.';
+        note.textContent=['Республика',dash.period('tax_span'),'млрд сум'].filter(Boolean).join(' · ')+'. Вода показывает, какая часть начислений уплачена.';
         formula('Уплачено от начисленного',paid,payment.n,'#4785df');
         const vat=registry.get('НДС');
         formula('Доля НДС в налогах по видам',vat.tax,totals.tax,'#4785df');
@@ -662,7 +662,7 @@ dash.calc('zone_metrics', {
       fill({levels:{tradeExport:share(ex,im)}});
       exp.title=im>0 ? 'Экспорт покрывает '+percent(ex,im)+' импорта' : '';
       equations.replaceChildren();
-      panel.querySelector('.sz-formula-example').textContent=[name || 'Республика',kind,'2026 год',unit].filter(Boolean).join(' · ');
+      panel.querySelector('.sz-formula-example').textContent=[name || 'Республика',kind,dash.period('trade_span'),unit].filter(Boolean).join(' · ');
       if (net!=null) formula('Сальдо = экспорт − импорт',amount(ex)+' − '+amount(im)+' = '+signed(net),net<0 ? '#f36570' : '#22c790');
       if (im>0) formula('Уровень воды · покрытие импорта экспортом',ratio(ex,im),'#557df5');
       if (!local) {
@@ -989,7 +989,7 @@ dash.calc('zone_metrics', {
         document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
       }
     });
-    financeInfo('miit','Реестр на 10 декабря 2026 года · '+applications.n+' предприятий',[
+    financeInfo('miit','Реестр МИИТ · '+applications.n+' предприятий',[
       ['Доля запущенных проектов',fnRatio(started,total),'#22c790'],
       ['Стоимость проекта · из млрд в трлн сум',fnNumber(costMax*1000)+' ÷ 1 000 = '+fnNumber(costMax),'#8672ec']
     ],'Карточки и статусы охватывают весь реестр. В таблице шесть крупнейших проектов. Прочерк означает, что план по рабочим местам не указан.');

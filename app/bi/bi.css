@@ -1536,42 +1536,41 @@ td:nth-child(5) .tx-share i::before{background:var(--relief)}
 html,body{background:var(--page-bg,#eceef6)}
 /* In the iframe the platform's backdrop is visible between cards. */
 html[data-theme="dark"]{--page-bg:transparent;color-scheme:dark}
-html[data-theme="dark"]:fullscreen{background:linear-gradient(125deg,#283d63,#121d30 53%,#16404b) fixed}
+html[data-theme="dark"]:fullscreen{background:radial-gradient(ellipse 90% 55% at 50% -18%,rgba(255,255,255,.045),transparent 72%) fixed,#101217}
 html[data-theme="dark"] .sz{
-  --page:#121d30;--panel:#212f45;--soft:#2c3c55;
-  --ink:#f4f8ff;--ink2:#c9d7eb;--ink3:#abbfd9;--indigo:#aacaff;
-  --line:rgba(199,221,255,.13);--mute:#495e7c;
-  --surface-shadow:inset 0 1px 0 #ffffff06,0 8px 24px -12px #08142770;
+  --page:#101217;--panel:#1d2028;--soft:#262a34;
+  --ink:#edeff3;--ink2:#b6bcc7;--ink3:#969dab;--indigo:#9fb4ee;
+  --line:rgba(226,232,242,.09);--mute:#4a5060;
+  --surface-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 1px 2px rgba(0,0,0,.28);
 }
 .sz{max-width:none;padding:0 0 28px;background:transparent}
 .sz-hero{box-shadow:0 1px 2px rgba(11,11,15,.04)}
 html[data-theme="dark"] .sz-hero{
-  background:radial-gradient(ellipse 58% 160% at 12% -20%,#6879e141,transparent 72%),
-    linear-gradient(116deg,#2c4167,#223552 50%,#1a4750);
-  border-color:#cae7ff30;box-shadow:var(--surface-shadow)
+  background:var(--panel);
+  border-color:var(--line);box-shadow:var(--surface-shadow)
 }
 html[data-theme="dark"] :is(.sz-card,.sz-filters){border-color:var(--line);box-shadow:var(--surface-shadow)}
-html[data-theme="dark"] .sz-filters{background:#23344d}
-html[data-theme="dark"] .sz .dash-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9d7eb' stroke-width='1.5'/%3E%3C/svg%3E")}
-html[data-theme="dark"] .sz-water{opacity:.64}
-html[data-theme="dark"] .sz-k :is(.sz-k-l,.sz-k-s){color:#dae6fa;text-shadow:0 1px 3px #101f3a80}
+html[data-theme="dark"] .sz-filters{background:var(--panel)}
+html[data-theme="dark"] .sz .dash-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b6bcc7' stroke-width='1.5'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .sz-water{opacity:.26}
+html[data-theme="dark"] .sz-k :is(.sz-k-l,.sz-k-s){color:#d7dbe3;text-shadow:0 1px 3px rgba(11,13,17,.5)}
 html[data-theme="dark"] .sz-ki{color:color-mix(in srgb,var(--water-color) 50%,var(--ink))}
 html[data-theme="dark"] .sz-logo{color:var(--page)}
 html[data-theme="dark"] .sz-live{color:var(--page)}
-html[data-theme="dark"] .sz-seg button.on{background:#deecff;color:var(--page)}
+html[data-theme="dark"] .sz-seg button.on{background:#eceef2;color:var(--page)}
 html[data-theme="dark"] .sz-filter:has(option:checked:not([value=""])){color:var(--indigo)}
-html[data-theme="dark"] .sz-reserve-row .sz-occupied{color:#95b4e5}
-html[data-theme="dark"] #region-land{--reserve-tint:#1c4145;--reserve-ink:#8bf1d3}
-html[data-theme="dark"] #region-land .sz-reserve-labels button.on{background:#215356}
+html[data-theme="dark"] .sz-reserve-row .sz-occupied{color:#9fb3d9}
+html[data-theme="dark"] #region-land{--reserve-tint:#1f3631;--reserve-ink:#88cfb5}
+html[data-theme="dark"] #region-land .sz-reserve-labels button.on{background:#28433d}
 html[data-theme="dark"] .sz-explain-btn:hover,html[data-theme="dark"] .sz-explain-btn[aria-expanded=true],html[data-theme="dark"] .sz-reg-return:hover{color:var(--indigo)}
 html[data-theme="dark"] .sz-formula strong b{color:var(--indigo)}
 html[data-theme="dark"] .sz-reg-line[aria-pressed=true]{color:var(--indigo)}
-html[data-theme="dark"] .sz-reg-line[aria-pressed=true] .sz-reg-track{background:#181f3f}
+html[data-theme="dark"] .sz-reg-line[aria-pressed=true] .sz-reg-track{background:#252a38}
 html[data-theme="dark"] #sz-reg-table .sz-table-label{--accent:#b2b7c7}
 html[data-theme="dark"] #sz-reg-table tr.sel td:not(.sz-reg-sorted){color:var(--indigo)}
 html[data-theme="dark"] .sz tr:nth-child(-n+3) td .rkb{color:var(--page)}
-html[data-theme="dark"] .sz .sz-k-v.g{color:#8beecc}
-html[data-theme="dark"] .sz .sz-k-v.r{color:#e3969d}
+html[data-theme="dark"] .sz .sz-k-v.g{color:#86cdb0}
+html[data-theme="dark"] .sz .sz-k-v.r{color:#dc9997}
 html[data-theme="dark"] .sz-land-kpis .sz-k-v.positive{color:#90b3e9}
 html[data-theme="dark"] .sz-land-kpis .sz-k-v.negative{color:#e3969d}
 html[data-theme="dark"] .sz-diff-labels button.on{color:var(--indigo)}
@@ -1670,3 +1669,12 @@ html[data-theme="dark"] .neg .sh-diverge b,html[data-theme="dark"] .sh-table tfo
   .sz-k{padding-inline:8px}
   .sz-filter-tools:has(#sz-fullscreen:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr)) 30px 30px;gap:4px}
 }
+/* The headline tiles' icons in one quiet ink, as on the Dashboard: the water level carries the share, not the badge. */
+:is(#kpi,.sz-land-kpis) .sz-ki{background:var(--soft);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+:is(#kpi,.sz-land-kpis) .sz-ki svg{stroke-width:1.75}
+/* Less air between and inside the report's blocks, in the platform dashboard's rhythm. */
+.sz{gap:12px}
+.sz-pane{gap:12px}
+.sz-hero{padding-block:16px}
+.sz-card{padding:16px 18px}
+#kpi .sz-k{padding:12px 12px 14px}

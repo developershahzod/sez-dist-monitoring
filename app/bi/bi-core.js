@@ -68,6 +68,27 @@
     data,
     onData: (f) => listeners.push(f)
   };
+  // Headings and notes that name a period or a count take it from the data (periods of frontend/src/lib/biData.ts),
+  // never a year written into the report. Named before the report's scripts build their info buttons from the headings.
+  window.dash.period = (key) => { const p = data('periods'); return p.status === 'ok' ? ((p.data.find(r => r.key === key) || {}).text || '') : ''; };
+  (function namePeriods() {
+    const period = window.dash.period, through = period('auction_through');
+    const auction = document.querySelector('#eauksion h2');
+    if (auction) {
+      auction.textContent = 'Земля на E-auksion' + (through ? ' · по ' + through.replace(/ года$/, '') : '');
+      auction.dataset.scope = 'СЭЗ по республике' + (through ? ', все торги по ' + through : '') +
+        '. По объявленным торгам указана стартовая стоимость. Средняя цена гектара приведена в сводке только для продажи в собственность.';
+    }
+    const esf = document.getElementById('esf-chart-title');
+    if (esf) esf.textContent = 'Продажи по месяцам' + (period('esf_year') ? ' · ' + period('esf_year') : '');
+    const esfNote = document.querySelector('#sz-esf-formula .sz-formula-example');
+    if (esfNote) esfNote.textContent = ['Вся республика', period('esf_span'), 'трлн сум'].filter(Boolean).join(' · ');
+    const zones = data('zones'), n = zones.status === 'ok' ? zones.data.filter(z => z.type === 'МПЗ').length : 0;
+    const noun = n % 10 === 1 && n % 100 !== 11 ? 'зона' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'зоны' : 'зон';
+    const option = (value) => document.querySelector('#sz-ztype option[value="' + value + '"]');
+    if (option('МПЗ')) option('МПЗ').title = 'Специальные промышленные зоны и технопарки (MSZ/MIZ)' + (n ? ' · ' + n + ' ' + noun : '');
+    if (option('Малые промзоны')) option('Малые промзоны').title = 'Малые промышленные зоны (KSZ), одной строкой на область';
+  })();
   let rw = 0;
   window.addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(render, 200); });
   document.addEventListener('DOMContentLoaded', render);

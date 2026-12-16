@@ -26,7 +26,7 @@
     const total = d3.sum(months,r => +r.value), count = d3.sum(months,r => +r.n);
     const group = b.closest('#auc-months'), heading = group.querySelector('h2');
     const diff = +sold.value-total;
-    heading.dataset.scope = 'Республика · 2026 год. По месяцам указано '+plotCount(count)+', в общей сводке — '+plotCount(sold.n)+'.';
+    heading.dataset.scope = ['Республика',dash.period('auction_months')].filter(Boolean).join(' · ')+'. По месяцам указано '+plotCount(count)+', в общей сводке за все торги — '+plotCount(sold.n)+'.';
     heading.dataset.measure = 'Расхождение со сводкой, млрд сум';
     heading.dataset.formula = money(sold.value)+' − '+money(total)+' = '+money(diff);
     const items = d3.select(b).selectAll('.sz-auc-month').data(months).join('div')
