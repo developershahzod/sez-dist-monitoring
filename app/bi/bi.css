@@ -1678,3 +1678,10 @@ html[data-theme="dark"] .neg .sh-diverge b,html[data-theme="dark"] .sh-table tfo
 .sz-hero{padding-block:16px}
 .sz-card{padding:16px 18px}
 #kpi .sz-k{padding:12px 12px 14px}
+/* A chosen ranking row or table row is marked by its background and a filled place badge, not by repainting its
+   name and figure in one accent colour (user decision 16.12.2026). */
+.sz-reg-line[aria-pressed=true],html[data-theme="dark"] .sz-reg-line[aria-pressed=true]{color:var(--ink)}
+.sz-reg-line[aria-pressed=true] .sz-reg-place{color:var(--panel);background:var(--ink)}
+.sz-reg-line[aria-pressed=true] .sz-reg-track,html[data-theme="dark"] .sz-reg-line[aria-pressed=true] .sz-reg-track{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#sz-reg-table tr.sel td,html[data-theme="dark"] #sz-reg-table tr.sel td:not(.sz-reg-sorted){color:var(--ink)}
+#sz-reg-table tr.sel td:first-child{box-shadow:inset 3px 0 var(--ink3)}
