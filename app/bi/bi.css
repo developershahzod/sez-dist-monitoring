@@ -1669,9 +1669,6 @@ html[data-theme="dark"] .neg .sh-diverge b,html[data-theme="dark"] .sh-table tfo
   .sz-k{padding-inline:8px}
   .sz-filter-tools:has(#sz-fullscreen:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr)) 30px 30px;gap:4px}
 }
-/* The headline tiles' icons in one quiet ink, as on the Dashboard: the water level carries the share, not the badge. */
-:is(#kpi,.sz-land-kpis) .sz-ki{background:var(--soft);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
-:is(#kpi,.sz-land-kpis) .sz-ki svg{stroke-width:1.75}
 /* Less air between and inside the report's blocks, in the platform dashboard's rhythm. */
 .sz{gap:12px}
 .sz-pane{gap:12px}
