@@ -23,14 +23,29 @@
     });
   }
 
-  function load(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = src + version;
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error('BI script ' + src)); };
-      document.body.appendChild(s);
+  // The scripts download at once, while the platform's figures are still on their way, and then run in their order:
+  // a script added with async = false keeps its place in the queue however soon it arrives.
+  function preload() {
+    SCRIPTS.forEach(function (src) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'script';
+      link.href = src + version;
+      document.head.appendChild(link);
     });
+  }
+
+  function loadAll() {
+    return Promise.all(SCRIPTS.map(function (src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src + version;
+        s.async = false;
+        s.onload = resolve;
+        s.onerror = function () { reject(new Error('BI script ' + src)); };
+        document.body.appendChild(s);
+      });
+    }));
   }
 
   function start() {
@@ -38,6 +53,7 @@
       document.body.setAttribute('data-state', 'standalone');
       return;
     }
+    preload();
     enableFullscreen();
     root.setAttribute('data-theme', host.theme());
     host.onTheme(function (theme) {
@@ -47,7 +63,7 @@
     Promise.resolve(host.data()).then(function (data) {
       window.__SZ_DATA__ = data;
       window.__SZ_HOST__ = host;
-      return SCRIPTS.reduce(function (chain, src) { return chain.then(function () { return load(src); }); }, Promise.resolve());
+      return loadAll();
     }).then(function () {
       window.dash.setParams({});
       document.body.setAttribute('data-state', 'ready');
