@@ -1,0 +1,1 @@
+import{j as n,L as r}from"./vendor-BusGPC6o.js";import{bf as m}from"./index-B0sANN2m.js";function f({kind:a,id:e,fromIndustryList:t,...i}){const{to:o,state:s}=m()(a,e);return n.jsx(r,{to:o,state:t?{...s,fromIndustryList:t}:s,...i})}export{f as D};
